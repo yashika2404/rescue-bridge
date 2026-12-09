@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { Client } from '@stomp/stompjs';
 import SockJS from 'sockjs-client';
-import api from '../api/client';
+import api, { resolveBackendOrigin } from '../api/client';
 import { useAuth } from './AuthContext';
 import { useToast } from './ToastContext';
 
@@ -38,9 +38,9 @@ export function NotificationProvider({ children }) {
 
     fetchNotifications();
 
-    const backendHost = import.meta.env.VITE_BACKEND_HOST;
+    const backendOrigin = resolveBackendOrigin();
     const wsUrl =
-      import.meta.env.VITE_WS_URL || (backendHost ? `https://${backendHost}/ws` : '/ws');
+      import.meta.env.VITE_WS_URL || (backendOrigin ? `${backendOrigin}/ws` : '/ws');
     let stompClient = null;
     try {
       stompClient = new Client({

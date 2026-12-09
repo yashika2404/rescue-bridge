@@ -1,8 +1,18 @@
 import axios from 'axios';
 
-const backendHost = import.meta.env.VITE_BACKEND_HOST;
+export function resolveBackendOrigin() {
+  const rawHost = import.meta.env.VITE_BACKEND_HOST?.trim();
+  if (!rawHost) return '';
+  if (rawHost.startsWith('http://') || rawHost.startsWith('https://')) {
+    return rawHost.replace(/\/+$/, '');
+  }
+  const fullHost = rawHost.includes('.') ? rawHost : `${rawHost}.onrender.com`;
+  return `https://${fullHost}`;
+}
+
+const backendOrigin = resolveBackendOrigin();
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || (backendHost ? `https://${backendHost}/api` : '/api');
+  import.meta.env.VITE_API_BASE_URL || (backendOrigin ? `${backendOrigin}/api` : '/api');
 
 const api = axios.create({
   baseURL: API_BASE_URL,
