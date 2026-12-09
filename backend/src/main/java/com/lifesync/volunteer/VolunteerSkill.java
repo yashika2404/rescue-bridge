@@ -1,0 +1,43 @@
+package com.lifesync.volunteer;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(
+        name = "volunteer_skills",
+        indexes = {
+                @Index(name = "idx_skill_code", columnList = "code", unique = true)
+        }
+)
+public class VolunteerSkill {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 60)
+    private String code;
+
+    @Column(nullable = false, length = 100)
+    private String name;
+
+    @Column(length = 255)
+    private String description;
+
+    public VolunteerSkill() {}
+
+    public VolunteerSkill(String code, String name, String description) {
+        this.code = code;
+        this.name = name;
+        this.description = description;
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getCode() { return code; }
+    public void setCode(String code) { this.code = code; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+}

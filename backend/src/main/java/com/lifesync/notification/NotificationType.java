@@ -1,0 +1,14 @@
+package com.lifesync.notification;
+
+public enum NotificationType {
+    EMERGENCY_REPORTED,
+    ASSIGNMENT_REQUEST,
+    ASSIGNMENT_ACCEPTED,
+    ASSIGNMENT_REJECTED,
+    REASSIGNMENT,
+    STATUS_CHANGE,
+    RESOLVED,
+    VOLUNTEER_VERIFICATION,
+    BLOOD_REQUEST,
+    TRANSPORT_REQUEST
+}

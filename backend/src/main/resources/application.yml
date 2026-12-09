@@ -1,0 +1,68 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: rescue-bridge-backend
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:lifesync_db}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  sql:
+    init:
+      mode: never
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+lifesync:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  jwt:
+    secret: ${JWT_SECRET:RescueBridgeDevSecretKeyChangeMeInProductionMinimum32BytesLong!}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  matching:
+    weights:
+      skill: ${MATCHING_WEIGHT_SKILL:0.40}
+      proximity: ${MATCHING_WEIGHT_PROXIMITY:0.30}
+      availability: ${MATCHING_WEIGHT_AVAILABILITY:0.20}
+      reliability: ${MATCHING_WEIGHT_RELIABILITY:0.10}
+    assignment-timeout-seconds: ${ASSIGNMENT_TIMEOUT_SECONDS:120}
+    reassignment-check-ms: ${REASSIGNMENT_CHECK_MS:15000}
+    max-active-assignments: ${MAX_ACTIVE_ASSIGNMENTS:3}
+  emergency:
+    duplicate-radius-meters: ${DUPLICATE_RADIUS_METERS:250}
+    duplicate-window-minutes: ${DUPLICATE_WINDOW_MINUTES:30}
+  blood-donor:
+    min-interval-days: ${BLOOD_DONATION_MIN_INTERVAL_DAYS:90}
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-2.0-flash}
+  firebase:
+    enabled: ${FIREBASE_ENABLED:false}
+    server-key: ${FIREBASE_SERVER_KEY:}
+  seed:
+    demo-accounts: ${SEED_DEMO_ACCOUNTS:true}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.lifesync: INFO

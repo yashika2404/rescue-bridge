@@ -1,0 +1,30 @@
+# Compiled & Build outputs
+target/
+build/
+dist/
+dist-ssr/
+*.jar
+*.war
+*.ear
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+firebase-service-account.json
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
